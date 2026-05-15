@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>اختبار Module Informatique - Gojo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0f1e 0%, #0a1a2f 50%, #0b1525 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            font-family: 'Cairo', 'Poppins', 'Segoe UI', system-ui, sans-serif;
+            position: relative;
+        }
+
+        /* خلفية تقنية للأسئلة فقط */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.08"><path fill="none" stroke="%2344aaff" stroke-width="0.5" d="M10 10 L90 10 M10 20 L90 20 M10 30 L90 30 M10 40 L90 40 M10 50 L90 50 M10 60 L90 60 M10 70 L90 70 M10 80 L90 80 M10 90 L90 90 M20 10 L20 90 M30 10 L30 90 M40 10 L40 90 M50 10 L50 90 M60 10 L60 90 M70 10 L70 90 M80 10 L80 90 M90 10 L90 90"/><circle cx="25" cy="25" r="1.5" fill="%2344aaff"/><circle cx="75" cy="75" r="1.5" fill="%2344aaff"/><circle cx="50" cy="50" r="2" fill="%23ffaa44"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* بطاقة الترحيب - خلفية فاتحة احترافية مثل الشركات */
+        .hero-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f5f7fc 100%);
+            backdrop-filter: blur(0px);
+            border-radius: 40px;
+            padding: 40px 35px;
+            margin-bottom: 35px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,100,200,0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-card h1 {
+            font-size: 2.3rem;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb4d);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            font-weight: 800;
+        }
+
+        .hero-card h2 {
+            color: #2c3e66;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #fdbb4d;
+            display: inline-block;
+            padding-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .info-text {
+            background: #eef2fa;
+            border-radius: 28px;
+            padding: 18px 25px;
+            margin: 25px 0;
+            color: #1f2a4e;
+            font-size: 1rem;
+            border-right: 6px solid #fdbb4d;
+            text-align: right;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        /* حقل الاسم */
+        .name-field {
+            background: #ffffffdd;
+            border-radius: 80px;
+            padding: 20px 30px;
+            margin: 25px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border: 1px solid #cdd9ff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .name-field label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e2f5e;
+        }
+
+        .name-field input {
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            border-radius: 60px;
+            border: 2px solid #e0e7ff;
+            background: #ffffff;
+            width: 280px;
+            text-align: center;
+            font-family: 'Cairo', monospace;
+            font-weight: 500;
+            outline: none;
+            transition: 0.2s;
+            color: #1f2a44;
+        }
+
+        .name-field input:focus {
+            border-color: #fdbb4d;
+            box-shadow: 0 0 0 4px #fdbb4d30;
+        }
+
+        /* زر البدء الرائع */
+        .start-btn {
+            background: linear-gradient(95deg, #1e2f5e, #142142);
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            margin: 20px 0 10px;
+            transition: 0.2s;
+            box-shadow: 0 12px 25px -8px rgba(0,0,0,0.25);
+            width: 100%;
+            max-width: 340px;
+            font-family: 'Cairo', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(95deg, #2a3f72, #1a2a55);
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.3);
+        }
+
+        /* منطقة الأسئلة (نفس الخلفية التقنية) */
+        .quiz-area {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .question-card {
+            background: rgba(20, 30, 48, 0.9);
+            backdrop-filter: blur(8px);
+            border-radius: 36px;
+            margin-bottom: 28px;
+            padding: 20px 25px;
+            border: 1px solid rgba(255, 170, 68, 0.5);
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .q-num {
+            background: #ffaa33;
+            color: #1a2a3a;
+            padding: 5px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .q-points {
+            color: #ffcc88;
+            font-size: 0.85rem;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #f0f3fa;
+            margin: 12px 0 15px 0;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .opt-btn {
+            background: #1e2a3e;
+            border: 2px solid #3e4d6b;
+            border-radius: 60px;
+            padding: 12px 20px;
+            color: #eef4ff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .opt-btn:hover:not(.disabled-opt) {
+            background: #2f3e5a;
+            border-color: #ffaa66;
+            transform: translateX(5px);
+        }
+
+        .opt-btn.selected-correct {
+            background: #1f5f3a;
+            border-color: #9bffb0;
+            color: white;
+            box-shadow: 0 0 8px #00cc66;
+        }
+
+        .opt-btn.selected-wrong {
+            background: #8b2c2c;
+            border-color: #ff8888;
+            text-decoration: line-through;
+        }
+
+        .disabled-opt {
+            cursor: not-allowed;
+            opacity: 0.9;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-block;
+            width: auto;
+            background: #00000066;
+        }
+
+        .feedback.correct-fb {
+            background: #1f6e43dd;
+            color: #e2ffd6;
+            border-right: 8px solid #aaffaa;
+        }
+
+        .feedback.wrong-fb {
+            background: #a13e3edd;
+            color: #fff0e0;
+            border-right: 8px solid #ffa098;
+        }
+
+        /* عداد النتيجة */
+        .score-panel {
+            background: linear-gradient(90deg, #1f2a44, #121b2f);
+            position: sticky;
+            top: 15px;
+            z-index: 99;
+            border-radius: 50px;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #ffaa5588;
+            backdrop-filter: blur(12px);
+        }
+
+        .score-box {
+            background: #000000aa;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffdd99;
+            font-family: 'Poppins', monospace;
+        }
+
+        .final-message {
+            background: #0d1c2cee;
+            border-radius: 40px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 35px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: 2px solid #ffaa55;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #99aacc;
+        }
+
+        @media (max-width: 650px) {
+            .question-text { font-size: 1rem; }
+            .opt-btn { padding: 8px 15px; }
+            .hero-card h1 { font-size: 1.6rem; }
+            .hero-card h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="appRoot">
+    <div class="hero-card" id="startCard">
+        <h1>⚡ اختبر نفسك في Module Informatique ⚡</h1>
+        <h2>avec Gojo 🤍 | Promo EE</h2>
+        <div class="info-text">
+            📌 هذا الاختبار يحتوي على 57 سؤالاً في الإعلام الآلي (أنظمة التشغيل، البرامج، الذكاء الاصطناعي، الخوارزميات...)<br>
+            🔹 كل سؤال عليه نقطة واحدة 🔹 <br>
+            🚫 بمجرد اختيار الإجابة، لا يمكنك تعديلها! ستظهر لك النتيجة فوراً (صحيح / خطأ) مع تعليق مميز.<br>
+            🎯 في النهاية سيتم حساب مجموع نقاطك وستحصل على تقييم نهائي.
+        </div>
+        <div class="name-field">
+            <label>📝 الاسم واللقب:</label>
+            <input type="text" id="userName" placeholder="اكتب اسمك هكذا مثلا: gojo saturo" autocomplete="off">
+        </div>
+        <button class="start-btn" id="startQuizBtn">🚀 اضغط هنا للبدء 🚀</button>
+    </div>
+
+    <div class="quiz-area" id="quizPanel">
+        <div class="score-panel">
+            <span class="score-box">⭐ النتيجة الحالية: <span id="currentScoreSpan">0</span> / <span id="totalQSpan">0</span></span>
+            <span class="score-box" id="participantNameSpan"></span>
+        </div>
+        <div id="questionsList"></div>
+        <div class="final-message" id="finalComment">✨ أجب على جميع الأسئلة لترى نتيجتك النهائية ✨</div>
+        <footer>💡 ملاحظة: كل إجابة نهائية غير قابلة للتعديل. وفقكم الله.</footer>
+    </div>
+</div>
+
+<script>
+    // ------------------------------------------------------------------
+    // البيانات المستخرجة من ملف PDF مع تصحيح الإجابات (57 سؤالاً)
+    // تم تغيير ترتيب الخيارات عشوائياً لكل سؤال
+    // ------------------------------------------------------------------
+    const rawQuestions = [
+        { text: "C’est un système d’exploitation ?", correct: "Linux", optionsOrg: ["Linux", "Adobe Photoshop", "WhatsApp"] },
+        { text: "Outil de visioconférence et de classe virtuelle :", correct: "Microsoft Teams", optionsOrg: ["Microsoft Teams", "Photoshop", "Excel"] },
+        { text: "Navigateur web développé par Apple :", correct: "Safari", optionsOrg: ["Safari", "Firefox", "Opera"] },
+        { text: "Google Chrome est :", correct: "Un navigateur web développé par Google", optionsOrg: ["Un logiciel de retouche photo", "Un navigateur web développé par Google", "Un système d’exploitation"] },
+        { text: "L’imprimante :", correct: "Un appareil permettant d’afficher des documents sur papier", optionsOrg: ["Un appareil permettant d’afficher des documents sur papier", "Un outil de programmation", "Un logiciel de dessin"] },
+        { text: "La méthode APA :", correct: "Une méthode de citation", optionsOrg: ["Une méthode de citation", "Un langage de programmation", "Un logiciel de traitement de texte"] },
+        { text: "La Bibliographie :", correct: "Une liste de références utilisées dans un travail", optionsOrg: ["Une liste de références utilisées dans un travail", "Un logiciel de gestion de projets"] },
+        { text: "Le Microsoft PowerPoint, est un logiciel de :", correct: "Création de présentations", optionsOrg: ["Gestion de bases de données", "Création de présentations", "Programmation"] },
+        { text: "L’apprentissage automatique (ML) c’est :", correct: "Une branche de l’intelligence artificielle", optionsOrg: ["Une branche de l’intelligence artificielle", "Un langage de programmation", "Un outil de visioconférence"] },
+        { text: "Le Machine Learning (ML) est un sous-ensemble de l'IA :", correct: "Vrai", optionsOrg: ["Vrai", "Faux"] },
+        { text: "Apprentissage automatique composé de :", correct: "Apprentissage supervisé et non supervisé", optionsOrg: ["Apprentissage supervisé et non supervisé", "Apprentissage manuel", "Apprentissage par essais et erreurs"] },
+        { text: "DL est le :", correct: "Deep Learning", optionsOrg: ["Deep Learning", "Data Learning", "Digital Learning"] },
+        { text: "AlphaFold utilisé pour :", correct: "Prédire la structure des protéines", optionsOrg: ["Prédire la structure des protéines", "Analyser des images satellites", "Gérer des bases de données"] },
+        { text: "Dans la classification ADN/ARN on utilise les algorithmes de :", correct: "Machines à Vecteurs de Support (SVM)", optionsOrg: ["Machines à Vecteurs de Support (SVM)", "Réseaux neuronaux convolutifs", "Algorithmes de compression"] },
+        { text: "Dans la détection de mutations génétiques on utilise les algorithmes :", correct: "Forêts aléatoires", optionsOrg: ["Forêts aléatoires", "Algorithmes de tri", "Logiciels de dessin"] },
+        { text: "MS-Office est un", correct: "Suite bureautique propriété de la société Microsoft", optionsOrg: ["Logiciel de montage vidéo", "Navigateur web", "Suite bureautique propriété de la société Microsoft"] },
+        { text: "On utilise les algorithmes Réseaux de neurones pour :", correct: "Analyser des images médicales", optionsOrg: ["Analyser des images médicales", "Créer des présentations", "Programmer des jeux vidéo"] },
+        { text: "Un système d’exploitation mobile populaire :", correct: "Android", optionsOrg: ["Android", "Microsoft Word", "PowerPoint"] },
+        { text: "Un logiciel de traitement de texte :", correct: "WordPad", optionsOrg: ["WordPad", "Excel", "PowerPoint"] },
+        { text: "L’extension des fichiers Excel :", correct: "*.xlsx", optionsOrg: ["*.xlsx", "*.pdf", "*.jpg"] },
+        { text: "Un outil de stockage en ligne :", correct: "Google Drive", optionsOrg: ["Google Drive", "PowerPoint", "Paint"] },
+        { text: "Un logiciel de messagerie électronique :", correct: "Outlook", optionsOrg: ["Outlook", "Photoshop", "Word"] },
+        { text: "Un langage de programmation :", correct: "Python", optionsOrg: ["Python", "PowerPoint", "Excel"] },
+        { text: "Un système d’exploitation mobile populaire :", correct: "iOS", optionsOrg: ["iOS", "Microsoft Excel", "Google Docs"] },
+        { text: "Un logiciel de traitement de texte :", correct: "LibreOffice Writer", optionsOrg: ["LibreOffice Writer", "Adobe Premiere", "MATLAB"] },
+        { text: "Quel est l’extension des fichiers WORD :", correct: "*.docx", optionsOrg: ["*.txt", "*.docx", "*.mp3"] },
+        { text: "L’extension des fichiers Excel :", correct: "*.csv", optionsOrg: ["*.csv", "*.pptx", "*.mp4"] },
+        { text: "Un outil de stockage en ligne :", correct: "Dropbox", optionsOrg: ["Dropbox", "Microsoft Access", "Blender"] },
+        { text: "Le scanner :", correct: "Un appareil permettant de numériser des documents", optionsOrg: ["Un appareil permettant de numériser des documents", "Un périphérique de stockage", "Un logiciel de messagerie"] },
+        { text: "Un logiciel de messagerie électronique :", correct: "Thunderbird", optionsOrg: ["Thunderbird", "AutoCAD", "SPSS"] },
+        { text: "Un langage de programmation :", correct: "Java", optionsOrg: ["Java", "Microsoft Teams", "WordPress"] },
+        { text: "Un logiciel de conception graphique :", correct: "CorelDRAW", optionsOrg: ["CorelDRAW", "MySQL", "PowerPoint"] },
+        { text: "Un outil de gestion de bases de données :", correct: "Oracle", optionsOrg: ["Oracle", "TikTok", "Google Slides"] },
+        { text: "Un logiciel de montage vidéo :", correct: "DaVinci Resolve", optionsOrg: ["DaVinci Resolve", "Microsoft Word", "Zoom"] },
+        { text: "Un langage utilisé pour créer des pages web :", correct: "CSS", optionsOrg: ["CSS", "Excel", "Python"] },
+        { text: "Un logiciel de statistiques :", correct: "SPSS", optionsOrg: ["SPSS", "Photoshop", "PowerPoint"] },
+        { text: "Un outil de collaboration en ligne :", correct: "Slack", optionsOrg: ["Slack", "MATLAB", "Paint"] },
+        { text: "Un logiciel de modélisation 3D :", correct: "SketchUp", optionsOrg: ["SketchUp", "Google Chrome", "WordPad"] },
+        { text: "Un système d’exploitation open-source :", correct: "Ubuntu", optionsOrg: ["Ubuntu", "Microsoft Office", "iMovie"] },
+        { text: "Un outil de virtualisation :", correct: "VirtualBox", optionsOrg: ["VirtualBox", "Adobe Acrobat", "Safari"] },
+        { text: "On utilise les algorithmes Réseaux de neurones pour :", correct: "Traiter des données de séquençage génomique", optionsOrg: ["Traiter des données de séquençage génomique", "Éditer des vidéos", "Gérer des fichiers texte"] },
+        { text: "Un logiciel de cartographie mentale :", correct: "XMind", optionsOrg: ["XMind", "AutoCAD", "Zoom"] },
+        { text: "Un outil de développement intégré (IDE) :", correct: "Eclipse", optionsOrg: ["Eclipse", "Google Docs", "Photoshop"] },
+        { text: "Un logiciel de reconnaissance vocale :", correct: "Dragon NaturallySpeaking", optionsOrg: ["Dragon NaturallySpeaking", "Microsoft Excel", "PowerPoint"] },
+        { text: "Un outil de sauvegarde automatique :", correct: "Time Machine (macOS)", optionsOrg: ["Time Machine (macOS)", "Google Meet", "WordPress"] },
+        { text: "Un logiciel de simulation mathématique :", correct: "Mathematica", optionsOrg: ["Mathematica", "Google Chrome", "Adobe Illustrator"] },
+        { text: "Un outil d’analyse de données :", correct: "Tableau", optionsOrg: ["Tableau", "Paint", "Safari"] },
+        { text: "Un logiciel de retouche photo :", correct: "GIMP", optionsOrg: ["GIMP", "Photoshop", "Corel"] },
+        { text: "Un protocole de réseau sécurisé :", correct: "VPN", optionsOrg: ["VPN", "JPEG", "MP4"] },
+        { text: "L’intelligence artificielle (IA) inclut :", correct: "Le Machine Learning", optionsOrg: ["Le Machine Learning", "Le traitement de texte", "La gestion de fichiers"] },
+        { text: "Un algorithme d’apprentissage supervisé :", correct: "Régression linéaire", optionsOrg: ["Régression linéaire", "Clustering hiérarchique", "Réseaux de neurones non supervisés"] },
+        { text: "Un exemple de Big Data :", correct: "Les données génomiques", optionsOrg: ["Les données génomiques", "Un fichier texte de 1 Mo", "Une présentation PowerPoint"] },
+        { text: "Un outil pour visualiser des données biologiques :", correct: "PyMOL", optionsOrg: ["PyMOL", "Microsoft Word", "Google Drive"] },
+        { text: "Un logiciel pour aligner des séquences ADN :", correct: "BLAST", optionsOrg: ["BLAST", "Excel", "PowerPoint"] },
+        { text: "Une base de données biologiques :", correct: "GenBank", optionsOrg: ["GenBank", "Google Sheets", "Photoshop"] },
+        { text: "Un outil pour prédire des structures protéiques :", correct: "SWISS-MODEL", optionsOrg: ["SWISS-MODEL", "Microsoft Edge", "Zoom"] },
+        { text: "Le Cloud Computing permet :", correct: "Le stockage distant", optionsOrg: ["Le stockage distant", "L’édition de texte hors ligne", "La programmation sans Internet"] }
+    ];
+    
+    // دالة خلط الخيارات
+    function shuffleOptions(q) {
+        let shuffled = [...q.optionsOrg];
+        for(let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i+1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return { options: shuffled, correctAnswer: q.correct };
+    }
+    
+    const finalQuestions = rawQuestions.map((q, idx) => {
+        const { options, correctAnswer } = shuffleOptions(q);
+        return {
+            id: idx,
+            text: q.text,
+            options: options,
+            correctAnswer: correctAnswer,
+            points: 1
+        };
+    });
+    
+    const TOTAL_QS = finalQuestions.length;
+    let userAnswers = new Array(TOTAL_QS).fill(null);
+    let answerLocked = new Array(TOTAL_QS).fill(false);
+    let currentScore = 0;
+    let quizStarted = false;
+    
+    // éléments DOM
+    const startCard = document.getElementById('startCard');
+    const quizPanel = document.getElementById('quizPanel');
+    const startBtn = document.getElementById('startQuizBtn');
+    const questionsList = document.getElementById('questionsList');
+    const currentScoreSpan = document.getElementById('currentScoreSpan');
+    const totalQSpan = document.getElementById('totalQSpan');
+    const participantNameSpan = document.getElementById('participantNameSpan');
+    const finalCommentDiv = document.getElementById('finalComment');
+    
+    totalQSpan.innerText = TOTAL_QS;
+    
+    function updateScoreUI() {
+        currentScoreSpan.innerText = currentScore;
+        let percent = (currentScore / TOTAL_QS) * 100;
+        if(quizStarted && userAnswers.every(a => a !== null)) {
+            let mention = "";
+            if(percent >= 80) mention = "🎉 ماشاء الله تبارك الله! رائع!";
+            else if(percent >= 60) mention = "👍 جيد جداً، قريب من الممتاز";
+            else if(percent >= 40) mention = "📚 لا بأس، راجع الدروس";
+            else mention = "💪 حاول أكثر المرة القادمة";
+            finalCommentDiv.innerHTML = `🏆 نتيجتك النهائية: ${currentScore} / ${TOTAL_QS} (${Math.round(percent)}%)<br>✨ ${mention}<br>🎓 إن شاء الله تطلعو السوماستر avec mention 👍🏻`;
+        } else if(quizStarted) {
+            finalCommentDiv.innerHTML = `⭐ النتيجة المؤقتة: ${currentScore} / ${TOTAL_QS} — أجب على الباقي 🔥`;
+        }
+    }
+    
+    function renderQuestions() {
+        if(!quizStarted) return;
+        questionsList.innerHTML = '';
+        finalQuestions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.setAttribute('data-qidx', idx);
+            const header = document.createElement('div');
+            header.className = 'question-header';
+            header.innerHTML = `<span class="q-num">سؤال ${idx+1}</span><span class="q-points">نقطة واحدة</span>`;
+            const qTextDiv = document.createElement('div');
+            qTextDiv.className = 'question-text';
+            qTextDiv.innerText = q.text;
+            const optsDiv = document.createElement('div');
+            optsDiv.className = 'options';
+            
+            q.options.forEach(opt => {
+                const optBtn = document.createElement('div');
+                optBtn.className = 'opt-btn';
+                optBtn.innerText = opt;
+                if(answerLocked[idx] && userAnswers[idx] !== null) {
+                    optBtn.classList.add('disabled-opt');
+                    if(userAnswers[idx] === opt) {
+                        if(opt === q.correctAnswer) optBtn.classList.add('selected-correct');
+                        else optBtn.classList.add('selected-wrong');
+                    }
+                    if(opt === q.correctAnswer && userAnswers[idx] !== opt) {
+                        optBtn.style.border = "2px solid #88ff88";
+                    }
+                } else if(!answerLocked[idx]) {
+                    optBtn.style.cursor = "pointer";
+                }
+                optBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if(answerLocked[idx]) return;
+                    userAnswers[idx] = opt;
+                    answerLocked[idx] = true;
+                    const isCorrect = (opt === q.correctAnswer);
+                    if(isCorrect) {
+                        currentScore += 1;
+                        showFeedback(card, true, "✅ راك صحيح شيكور نتا 💪🏻");
+                    } else {
+                        showFeedback(card, false, `❌ نو غالطة يالحابس! الإجابة الصحيحة: "${q.correctAnswer}"`);
+                    }
+                    updateScoreUI();
+                    renderQuestions();
+                });
+                optsDiv.appendChild(optBtn);
+            });
+            card.appendChild(header);
+            card.appendChild(qTextDiv);
+            card.appendChild(optsDiv);
+            if(answerLocked[idx]) {
+                let oldFbDiv = document.createElement('div');
+                oldFbDiv.className = 'feedback';
+                const wasCorrect = (userAnswers[idx] === q.correctAnswer);
+                oldFbDiv.classList.add(wasCorrect ? 'correct-fb' : 'wrong-fb');
+                oldFbDiv.innerText = wasCorrect ? "✅ راك صحيح شيكور نتا 💪🏻" : `❌ نو غالطة يالحابس! (الصحيح: ${q.correctAnswer})`;
+                card.appendChild(oldFbDiv);
+            }
+            questionsList.appendChild(card);
+        });
+        updateScoreUI();
+    }
+    
+    function showFeedback(card, isCorrect, message) {
+        let existing = card.querySelector('.feedback');
+        if(existing) existing.remove();
+        const fbDiv = document.createElement('div');
+        fbDiv.className = 'feedback';
+        fbDiv.classList.add(isCorrect ? 'correct-fb' : 'wrong-fb');
+        fbDiv.innerText = message;
+        card.appendChild(fbDiv);
+        setTimeout(() => {
+            fbDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+    }
+    
+    function startQuiz() {
+        const userNameInput = document.getElementById('userName').value.trim();
+        if(userNameInput === "") {
+            alert("الرجاء إدخال الاسم واللقب قبل البدء!");
+            return;
+        }
+        participantNameSpan.innerText = `👤 ${userNameInput}`;
+        quizStarted = true;
+        startCard.style.display = 'none';
+        quizPanel.style.display = 'block';
+        currentScore = 0;
+        userAnswers.fill(null);
+        answerLocked.fill(false);
+        renderQuestions();
+        updateScoreUI();
+    }
+    
+    startBtn.addEventListener('click', startQuiz);
+</script>
+</body>
+</html>
